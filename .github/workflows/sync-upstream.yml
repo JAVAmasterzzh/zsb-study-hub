@@ -1,0 +1,48 @@
+name: Sync upstream
+
+# 每天北京时间 05:00 自动检查原作者仓库 yi985432/zsb-study-hub 是否有更新
+on:
+  schedule:
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pull upstream and re-apply local patches
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/yi985432/zsb-study-hub.git
+          git fetch upstream main
+          BEFORE=$(git rev-parse HEAD)
+
+          # 用上游最新文件整树覆盖，但保留本仓库的 .github（含本工作流）和 README.md
+          git read-tree --reset -u FETCH_HEAD
+          git checkout "$BEFORE" -- .github README.md
+
+          # 重新打上相对路径补丁（部署在账号子路径下，绝对路径 /huilu/ 等会 404）
+          sed -i 's#href="/huilu/"#href="../huilu/"#g; s#href="/jixie/"#href="../jixie/"#g; s#href="/zhengzhi/"#href="../zhengzhi/"#g; s#href="/gaoshu/"#href="../gaoshu/"#g; s#href="/moxing/"#href="../moxing/"#g' sites/hub/index.html
+
+          if grep -q 'href="/' sites/hub/index.html; then
+            echo "::error::上游导航页链接写法有变化，相对路径补丁未完全命中，为避免站点 404 本次不推送"
+            exit 1
+          fi
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "已是最新，无需同步"
+            exit 0
+          fi
+          git commit -m "chore: 自动同步上游 yi985432/zsb-study-hub 更新"
+          git push origin HEAD:main
