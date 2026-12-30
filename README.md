@@ -1,4 +1,17 @@
 # zzh-study-hub · 专升本学习站源码
+
+## 📚 在线访问
+
+| 站点 | 网址 |
+|---|---|
+| 导航页 | <https://javamasterzzh.github.io/zsb-study-hub/sites/hub/> |
+| 回炉刷题 | <https://javamasterzzh.github.io/zsb-study-hub/sites/huilu/> |
+| 机械基础（旧版） | <https://javamasterzzh.github.io/zsb-study-hub/sites/jixie/> |
+| 毛概与习概 | <https://javamasterzzh.github.io/zsb-study-hub/sites/zhengzhi/> |
+| 高数例题册 | <https://javamasterzzh.github.io/zsb-study-hub/sites/gaoshu/> |
+| 机械工程基础交互模型 | <https://javamasterzzh.github.io/zsb-study-hub/sites/moxing/> |
+
+> 源码来自 [yi985432/zsb-study-hub](https://github.com/yi985432/zsb-study-hub)，这里是个人的在线部署版（导航页链接已改为相对路径，适配账号子路径访问，每日自动同步上游更新）。
 「源码来自 [https://github.com/yi985432/zsb-study-hub](https://github.com/yi985432/zsb-study-hub) ，仅作个人学习部署」
 把几个自用的广东专升本（专插本）学习网页整理在一起的源码仓库：一个导航页 + 五个纯静态学习站点，外加一份 nginx 站点配置示例与几个一键发布脚本。
 
